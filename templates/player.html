@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player VS Player</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+</head>
+
+<body>
+
+    <h1><i class="fa-solid fa-users"></i> Player VS Player</h1>
+
+    <h2>{{ message }}</h2>
+
+    <form method="POST">
+
+        <!-- Player1の秘密の数字入力 -->
+        {% if session.get('player1_ans') is none %}
+            <p>Player1の秘密の数字を入力してください</p>
+            <input type="password" name="player1_ans" maxlength="3">
+            <br><br>
+            <button type="submit">決定</button>
+
+        <!-- Player2の秘密の数字入力 -->
+        {% elif session.get('player2_ans') is none %}
+            <p>Player2の秘密の数字を入力してください</p>
+            <input type="password" name="player2_ans" maxlength="3">
+            <br><br>
+            <button type="submit">決定</button>
+
+        <!-- ゲーム開始 -->
+        {% else %}
+
+            {% if session.get('turn') == 1 %}
+                <h3>Player1 のターン</h3>
+            {% else %}
+                <h3>Player2 のターン</h3>
+            {% endif %}
+
+            <p>予想する数字を入力してください</p>
+
+            <input type="text" name="number" maxlength="3">
+
+            <br><br>
+
+            <button type="submit">予想する</button>
+
+        {% endif %}
+
+    </form>
+
+    <br>
+
+    <div class="history">
+
+    <!-- Player1 -->
+    <div class="history-box">
+        <h2>Player1の履歴</h2>
+        <table>
+            <tr>
+                <th>予想</th>
+                <th>結果</th>
+            </tr>
+
+            {% for h in session.get('memory', []) %}
+                {% if h.player == 'player1' %}
+                <tr>
+                    <td>{{ h.user }}</td>
+                    <td>{{ h.message }}</td>
+                </tr>
+                {% endif %}
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- Player2 -->
+    <div class="history-box">
+        <h2>Player2の履歴</h2>
+        <table>
+            <tr>
+                <th>予想</th>
+                <th>結果</th>
+            </tr>
+
+            {% for h in session.get('memory', []) %}
+                {% if h.player == 'player2' %}
+                <tr>
+                    <td>{{ h.user }}</td>
+                    <td>{{ h.message }}</td>
+                </tr>
+                {% endif %}
+            {% endfor %}
+        </table>
+    </div>
+
+    </div>
+
+    <br>
+
+    <a href="/reset">
+        <button type="button">
+            <i class="fa-solid fa-arrow-rotate-left"></i>
+            リセット
+        </button>
+    </a>
+
+    <a href="/">
+        <button type="button">
+            <i class="fa-solid fa-house"></i>
+            ホームへ戻る
+        </button>
+    </a>
+
+</body>
+
+</html>
