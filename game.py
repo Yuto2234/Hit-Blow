@@ -72,45 +72,50 @@ def player_game():
     if request.method == 'POST':#フォーム送信の処理
         if session['player1_ans'] is None:#player1の秘密の数字を入力
             player1_ans = request.form['player1_ans']
-            
-            if len(set(player1_ans)) != 3:# 重複チェック
+
+            ok, result = check_number(player1_ans)
+
+            if not ok:
                 return render_template(
-                'player.html',
-                message='同じ数字は使えません。3桁すべて違う数字を入力してください。'
+                    'player.html',
+                    message=result
                 )
-            try:
-                session['player1_ans'] = [int(i) for i in request.form['player1_ans']]
-        
-            except ValueError:
-                return render_template('player.html',
-            message = '数字のみ入力してください'
-            )
+
+            session['player1_ans'] = result
+
             return render_template(
                 'player.html',
-                message = 'player2の秘密の数字を入力してください'
-            ) 
+                message='player2の秘密の数字を入力してください'
+            )
         if session['player2_ans'] is None:#player2の秘密の数字を入力
             player2_ans = request.form['player2_ans']
-            
-            if len(set(player2_ans)) != 3:# 重複チェック
+
+            ok, result = check_number(player2_ans)
+
+            if not ok:
                 return render_template(
-                'player.html',
-                message='同じ数字は使えません。3桁すべて違う数字を入力してください。'
+                    'player.html',
+                    message=result
                 )
-            try:
-                session['player2_ans'] = [int(i) for i in request.form['player2_ans']]
-        
-            except ValueError:
-                return render_template('player.html',
-            message = '数字のみ入力してください'
-            )
+
+            session['player2_ans'] = result
+
             return render_template(
                 'player.html',
-                message = 'player1のターンです'
+                message='player1のターンです'
             )
             
-        user = request.form['number']#playerの数字の入力
-        input_data = [int(i) for i in user]#文字列を整数のリストへ変換
+        user = request.form['number']
+
+        ok, result = check_number(user)
+
+        if not ok:
+            return render_template(
+                'player.html',
+                message=result
+            )
+
+        input_data = result
         if session['turn'] == 1:#player1のターン
             H, B = judge(session['player2_ans'], input_data)#player2のHit&Blow判定
             memory.append({
@@ -145,6 +150,19 @@ def player_game():
         session['memory'] = memory
     return render_template('player.html',
         message = message)
+def check_number(number):
+    if len(number) != 3:
+        return False, "3桁の数字を入力してください。"
+
+    if len(set(number)) != 3:
+        return False, "同じ数字は使えません。3桁すべて違う数字を入力してください。"
+
+    try:
+        number = [int(i) for i in number]
+    except ValueError:
+        return False, "数字のみ入力してください。"
+
+    return True, number
 @app.route('/reset')
 def reset():
     session.clear()
