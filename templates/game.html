@@ -20,27 +20,21 @@
     <title>Hit & blow</title>
 </head>
 <body>
-    <a href="/cpu_game">
-        <button type="button">CPU対戦</button>
+    <a href="/home_reset" id="home-btn">
+        <button type="button">
+            <i class="fa-solid fa-house"></i>
+            ホームへ戻る
+        </button>
     </a>
-    <a href="/player">
-        <button type=" button">2人対戦</button>
-    </a>
-    <a href="/reset">
-        <button type="button">Topに戻る</button>
-    </a>
-    <h1>Hit & Blow CPU対戦</h1>
-    <form method="POST">
-        {% if session.get('player_ans') is none %}
-        <p id = 'headline'>あなたの秘密の数字</p>
-        <input type="text" name="player_ans" maxlength="3">
-        {% endif %}
-        <p>CPUへの予想</p>
-        <input type="text" name="number" maxlength="3">
+    <div class="game-container">
+    <div class="side">
+        <h3>Player1 メモ</h3>
 
-        <button type="submit">送信</button>
-    </form>
-    <div class="saruwaka">
+        <div class="memo" id="cpu-memo">
+            {% for i in range(10) %}
+                <div class="num-btn" data-num="{{ i }}">{{ i }}</div>
+            {% endfor %}
+        </div>
         <div>
             <h2><i class="fa-solid fa-user"></i> あなたの予想履歴</h2>
 
@@ -60,9 +54,28 @@
                 {% endfor %}
                 </tbody>
             </table>
-        </div>    
-        <div>    
+        </div>
+    </div>
+
+    <div class="center">
+    <h1>Hit & Blow CPU対戦</h1>
+    <form method="POST">
+        {% if session.get('player_ans') is none %}
+        <p id = 'headline'>あなたの秘密の数字</p>
+        <input type="text" name="player_ans" maxlength="3">
+        {% else %}
+        <p>CPUへの予想</p>
+        <input type="text" name="number" maxlength="3">
+        {% endif %}
+        <button type="submit">送信</button>
+    </form>
+    </div>
+    <div class="side">
+
+            <div style="height: 95px;"></div>
+
             <h2><i class="fa-solid fa-robot"></i> CPUの予想履歴</h2>
+
             <table>
                 <thead>
                     <tr>
@@ -73,18 +86,52 @@
                 <tbody>
                     {% for c in session.get('cpu_memory', []) %}
                     <tr>
-                        <td>{{ c.guess }}</td>
-                        <td>{{ c.result }}</td>
+                        <td>{{ c.display }}</td>
+                        <td>{{ c.H }}Hit {{ c.B}}Blow</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
+
         </div>
     </div>
-    <body class="{% if message == '🎉 YOU WIN!! 🎉' %}winner{% endif %}">
-    </body>
-    <body>
-        
-    </body>
+    
+    </div>
+    <script>
+    document.querySelectorAll(".memo").forEach(memo => {
+
+            const memoId = memo.id;
+
+            memo.querySelectorAll(".num-btn").forEach(btn => {
+
+                const key = memoId + "_" + btn.dataset.num;
+
+                // 保存済みなら復元
+                if (localStorage.getItem(key) === "true") {
+                    btn.classList.add("used");
+                }
+
+                btn.addEventListener("click", function () {
+
+                    this.classList.toggle("used");
+
+                    localStorage.setItem(
+                        key,
+                        this.classList.contains("used")
+                    );
+
+                });
+
+            });
+
+        });
+            document.getElementById("home-btn").addEventListener("click", function () {
+
+        for (let i = 0; i < 10; i++) {
+            localStorage.removeItem("cpu-memo_" + i);
+        }
+
+    });
+    </script>
 </body>
 </html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>難易度選択</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+</head>
+<body>
+
+    <h1>CPUの難易度を選択</h1>
+
+    <div class="level-box">
+
+        <a href="/cpu_game/easy">
+            <button>🟢 Easy</button>
+        </a>
+
+        <a href="/cpu_game/normal">
+            <button>🔵 Normal</button>
+        </a>
+
+        <a href="/cpu_game/hard">
+            <button>🔴 Hard</button>
+        </a>
+        <a href="/cpu_game/expert">
+            <button>🟣 Expert</button>
+        </a>
+    </div>
+
+    <br>
+
+    <a href="/">
+        <button>ホームへ戻る</button>
+    </a>
+
+</body>
+</html>

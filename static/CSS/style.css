@@ -6,6 +6,10 @@ body {
     padding: 20px;
 }
 
+
+a {
+    text-decoration: none;
+}
 h1 {
     color: #00bcd4;
     margin-bottom: 30px;
@@ -83,17 +87,70 @@ a {
 .winner {
     background: linear-gradient(135deg, gold, orange);
 }
-.history{
-    display: flex;
-    justify-content: center;
-    gap: 50px;
-    margin-top: 30px;
-}
+
 
 .history-box{
-    width: 300px;
+    width: 320px;
 }
 
 .history-box h2{
     text-align: center;
+}
+.memo{
+    display:flex;
+    justify-content:center;
+    margin:15px 0;
+}
+
+.num-btn{
+    width:40px;
+    height:40px;
+    border:1px solid #444;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    cursor:pointer;
+    user-select:none;
+    background:white;
+    font-size:20px;
+}
+
+/* 枠線を重ねない */
+.num-btn:not(:last-child){
+    border-right:none;
+}
+
+/* 斜線 */
+.used{
+    background:
+        linear-gradient(
+            -45deg,
+            transparent 48%,
+            black 48%,
+            black 52%,
+            transparent 52%
+        );
+}
+.game-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+    padding: 10px 30px;
+    box-sizing: border-box;
+}
+
+.side{
+    width: 350px;
+}
+
+.center{
+    flex: 1;
+    text-align: center;
+    min-width:500px;
+}
+.cpu-history{
+    margin-top:95px;
 }

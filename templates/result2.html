@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Result</title>
+
+    <style>
+        body{
+            margin:0;
+            background:#f4f8fb;
+            font-family:Arial,sans-serif;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .result-box{
+            background:white;
+            padding:50px;
+            width:500px;
+            border-radius:20px;
+            box-shadow:0 0 20px rgba(0,0,0,0.15);
+            text-align:center;
+        }
+
+        h1{
+            font-size:50px;
+            color:#00bcd4;
+            margin-bottom:30px;
+        }
+
+        h2{
+            font-size:40px;
+            margin-bottom:40px;
+        }
+
+        button{
+            background:#00bcd4;
+            color:white;
+            border:none;
+            border-radius:10px;
+            padding:15px 40px;
+            font-size:22px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0097a7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-box">
+
+    <h1>🏆 RESULT 🏆</h1>
+
+    <h2>{{ result }}</h2>
+
+    <div class="button-area">
+        
+    <a href="/game_reset">
+        <button>🔄 もう一度遊ぶ</button>
+    </a>
+    <a href="/reset">
+        <button>🏠 ホームに戻る</button>
+    </a>
+
+    </div>
+
+</div>
+<script>
+    localStorage.clear();
+</script>
+</body>
+</html>

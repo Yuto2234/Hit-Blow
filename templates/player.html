@@ -11,12 +11,49 @@
 </head>
 
 <body>
+<a href="/home_reset" id="home-btn">
+        <button type="button">
+            <i class="fa-solid fa-house"></i>
+            ホームへ戻る
+        </button>
+    </a>
+    <div class="game-container">
+        <div class="side">
+            <!-- Player1 -->
+    <div class="history-box">
+        <h3>Player1 メモ</h3>
+        <hr>
 
-    <h1><i class="fa-solid fa-users"></i> Player VS Player</h1>
+        <div class="memo" id="player1-memo">
+            {% for i in range(10) %}
+                <div class="num-btn" data-num="{{ i }}">{{ i }}</div>
+            {% endfor %}
+        </div>
+        <h2>Player1の履歴</h2>
+        <table>
+            <tr>
+                <th>予想</th>
+                <th>結果</th>
+            </tr>
 
-    <h2>{{ message }}</h2>
+            {% for h in session.get('memory', []) %}
+                {% if h.player == 'player1' %}
+                <tr>
+                    <td>{{ h.user }}</td>
+                    <td>{{ h.message }}</td>
+                </tr>
+                {% endif %}
+            {% endfor %}
+        </table>
+    </div>
+        </div>
 
-    <form method="POST">
+        <div class="center">
+        <h1><i class="fa-solid fa-users"></i> Player VS Player</h1>
+
+        <h2>{{ message }}</h2>
+
+        <form method="POST">
 
         <!-- Player1の秘密の数字入力 -->
         {% if session.get('player1_ans') is none %}
@@ -53,32 +90,18 @@
 
     </form>
 
-    <br>
-
-    <div class="history">
-
-    <!-- Player1 -->
-    <div class="history-box">
-        <h2>Player1の履歴</h2>
-        <table>
-            <tr>
-                <th>予想</th>
-                <th>結果</th>
-            </tr>
-
-            {% for h in session.get('memory', []) %}
-                {% if h.player == 'player1' %}
-                <tr>
-                    <td>{{ h.user }}</td>
-                    <td>{{ h.message }}</td>
-                </tr>
-                {% endif %}
-            {% endfor %}
-        </table>
     </div>
-
-    <!-- Player2 -->
+    <div class="side">
+        <!-- Player2 -->
     <div class="history-box">
+        <h3>Player2 メモ</h3>
+        <hr>
+
+        <div class="memo" id="player2-memo">
+            {% for i in range(10) %}
+                <div class="num-btn" data-num="{{ i }}">{{ i }}</div>
+            {% endfor %}
+        </div>
         <h2>Player2の履歴</h2>
         <table>
             <tr>
@@ -98,22 +121,43 @@
     </div>
 
     </div>
+    <script>
+    document.querySelectorAll(".memo").forEach(memo => {
 
-    <br>
+            const memoId = memo.id;
 
-    <a href="/reset">
-        <button type="button">
-            <i class="fa-solid fa-arrow-rotate-left"></i>
-            リセット
-        </button>
-    </a>
+            memo.querySelectorAll(".num-btn").forEach(btn => {
 
-    <a href="/">
-        <button type="button">
-            <i class="fa-solid fa-house"></i>
-            ホームへ戻る
-        </button>
-    </a>
+                const key = memoId + "_" + btn.dataset.num;
+
+                // 保存済みなら復元
+                if (localStorage.getItem(key) === "true") {
+                    btn.classList.add("used");
+                }
+
+                btn.addEventListener("click", function () {
+
+                    this.classList.toggle("used");
+
+                    localStorage.setItem(
+                        key,
+                        this.classList.contains("used")
+                    );
+
+                });
+
+            });
+
+        });
+            document.getElementById("home-btn").addEventListener("click", function () {
+
+        for (let i = 0; i < 10; i++) {
+            localStorage.removeItem("player1-memo_" + i);
+            localStorage.removeItem("player2-memo_" + i);
+        }
+
+    });
+    </script>
 </body>
 
 </html>
